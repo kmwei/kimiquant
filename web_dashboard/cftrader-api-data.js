@@ -38,7 +38,7 @@
     ['cancel_result', '同步和异步行都会保留 QMT 撤单调用结果；当前大 QMT cancel 返回 True 时映射为 0。'],
     ['unknown', '回包丢失或 QMT 本地异常时无法确定真实执行情况；先查委托状态再重试。'],
   ];
-  const benchmarkNote = '100 单本机假 QMT 基准（2026-09-11，Python 3.12.4，5 次预热、30 次采样）：批量同步中位 4.802 ms，单笔同步循环中位 9.169 ms；批量异步中位 7.093 ms，单笔异步循环中位 9.053 ms。该基准不连接真实 QMT，不代表券商柜台耗时。模拟账号 900010001595 实测（Web LTtx 路由，600000.SH，100 股路径）：批量同步 963.252 ms，单笔同步循环 23250.174 ms；批量异步 52.578 ms，单笔异步循环 2952.912 ms，四组均 submitted=100，复核 400 单均已撤。';
+  const benchmarkNote = '100 单本机假 QMT 基准（2026-09-11，Python 3.12.4，5 次预热、30 次采样）：批量同步中位 4.802 ms，单笔同步循环中位 9.169 ms；批量异步中位 7.093 ms，单笔异步循环中位 9.053 ms。该基准不连接真实 QMT，不代表券商柜台耗时。模拟账号 [masked] 实测（Web LTtx 路由，600000.SH，100 股路径）：批量同步 963.252 ms，单笔同步循环 23250.174 ms；批量异步 52.578 ms，单笔异步循环 2952.912 ms，四组均 submitted=100，复核 400 单均已撤。';
 
   function orderExample(method, batch, asynchronous) {
     const callback = asynchronous ? `

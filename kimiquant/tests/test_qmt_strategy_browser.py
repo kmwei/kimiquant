@@ -169,7 +169,7 @@ def test_initialization_saves_credit_account_and_shows_login_reminder(page, fron
         page.locator('#setupAdminUsername').fill('test-admin')
         page.locator('#setupAdminPassword').fill('test-password')
         page.locator('#setupAdminPasswordConfirm').fill('test-password')
-    page.locator(f'#{entry}AccountId').fill('900010001595')
+    page.locator(f'#{entry}AccountId').fill('SIM_ACCOUNT_001')
     page.locator(f'#{entry}AccountType').select_option('CREDIT')
     page.locator(f'#{entry}QmtDir').fill('D:/GUOJIN-QMT-FAKE/bin.x64')
     expect(page.locator(f'#{entry}QmtAutoLogin')).to_be_checked()
@@ -179,7 +179,7 @@ def test_initialization_saves_credit_account_and_shows_login_reminder(page, fron
     def respond(route):
         payload = route.request.post_data_json
         saved.append(payload)
-        key = 'default:CREDIT:900010001595'
+        key = 'default:CREDIT:SIM_ACCOUNT_001'
         row = {name: payload[name] for name in (
             'account_id', 'account_type', 'mode', 'qmt_dir', 'qmt_strategy', 'qmt_auto_login')}
         row.update(account_key=key, bridge_id='default')
@@ -216,7 +216,7 @@ def test_initialization_saves_credit_account_and_shows_login_reminder(page, fron
     page.route('**/api/status*', lambda route: route.fulfill(json={
         'ok': True,
         'data': {
-            'account_id': '900010001595',
+            'account_id': 'SIM_ACCOUNT_001',
             'account_type': 'CREDIT',
             'bridge_id': 'default',
             'status': {'normal': {'online': True}, 'trade': {'online': True}},
@@ -380,7 +380,7 @@ def test_binding_sends_qmt_auto_start_request_with_restart_times(page, frontend_
 
 def test_binding_can_set_shared_quote_provider_from_list(page, frontend_url):
     _, errors = open_app(page, frontend_url)
-    old_key = "acct_4b2b38c167:CREDIT:900010001595"
+    old_key = "acct_test_00000000:CREDIT:SIM_ACCOUNT_001"
     guojin_key = "default:STOCK:8885060548"
     page.evaluate("""([oldKey, guojinKey]) => {
         document.querySelector('#setupOverlay').classList.add('hidden');
@@ -389,21 +389,21 @@ def test_binding_can_set_shared_quote_provider_from_list(page, frontend_url):
             default_account_key: guojinKey,
             default_account_id: '8885060548',
             data_provider_account_key: oldKey,
-            data_provider_account_id: '900010001595',
+            data_provider_account_id: 'SIM_ACCOUNT_001',
             data_provider_account_type: 'CREDIT',
         };
         state.defaultAccountKey = guojinKey;
         state.defaultAccountId = '8885060548';
         state.bridges = {
-            acct_4b2b38c167: {name: '旧行情桥'},
+            acct_test_00000000: {name: '旧行情桥'},
             default: {name: 'default'},
         };
         state.accountConfigs = {
             [oldKey]: {
-                account_id: '900010001595',
+                account_id: 'SIM_ACCOUNT_001',
                 account_type: 'CREDIT',
                 account_key: oldKey,
-                bridge_id: 'acct_4b2b38c167',
+                bridge_id: 'acct_test_00000000',
                 display_name: '旧行情源',
                 mode: 'ctypes',
                 enabled: true,
@@ -433,10 +433,10 @@ def test_binding_can_set_shared_quote_provider_from_list(page, frontend_url):
         payload = route.request.post_data_json
         saved.append(payload)
         old_row = {
-            "account_id": "900010001595",
+            "account_id": "SIM_ACCOUNT_001",
             "account_type": "CREDIT",
             "account_key": old_key,
-            "bridge_id": "acct_4b2b38c167",
+            "bridge_id": "acct_test_00000000",
             "display_name": "旧行情源",
             "mode": "ctypes",
             "enabled": True,
@@ -467,13 +467,13 @@ def test_binding_can_set_shared_quote_provider_from_list(page, frontend_url):
             },
             "account_configs": {old_key: old_row, guojin_key: guojin_row},
             "account_pairs": {},
-            "bridges": {"acct_4b2b38c167": {"name": "旧行情桥"}, "default": {"name": "default"}},
+            "bridges": {"acct_test_00000000": {"name": "旧行情桥"}, "default": {"name": "default"}},
         }})
 
     def respond_status(route):
         route.fulfill(json={"ok": True, "data": {"bindings": [
-            {"account_key": old_key, "account_id": "900010001595", "account_type": "CREDIT",
-             "bridge_id": "acct_4b2b38c167", "status": {"normal": {"online": False}, "trade": {"online": False}}},
+            {"account_key": old_key, "account_id": "SIM_ACCOUNT_001", "account_type": "CREDIT",
+             "bridge_id": "acct_test_00000000", "status": {"normal": {"online": False}, "trade": {"online": False}}},
             {"account_key": guojin_key, "account_id": "8885060548", "account_type": "STOCK",
              "bridge_id": "default", "status": {"normal": {"online": False}, "trade": {"online": False}},
              "data_provider": True},

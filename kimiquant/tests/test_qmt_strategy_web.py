@@ -387,7 +387,7 @@ def test_qmt_process_snapshot_request_uses_saved_row_when_body_has_only_account_
     captured = []
     monkeypatch.setattr(web, "qmt_process_snapshot", lambda path: captured.append(path) or {"running": False})
     web.qmt_process_snapshots_for_request(
-        body={"account_key": "900010001595"},
+        body={"account_key": "SIM_ACCOUNT_001"},
         row={"qmt_dir": str(tmp_path / "QMT")},
     )
     assert captured == [web.normalize_optional_path(str(tmp_path / "QMT"))]

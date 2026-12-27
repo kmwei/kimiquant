@@ -25,11 +25,11 @@ from kimiquant.xttype import StockAccount, is_cancelable_order
 
 # ======================== 用户配置区 ========================
 # 会直接向模拟账号提交委托。运行前核对账号、标的、买卖方向、数量和价格。
-ACCOUNT_ID = "900010001595"
+ACCOUNT_ID = "SIM_ACCOUNT_001"
 ACCOUNT_TYPE = "CREDIT"
-BRIDGE_ID = "acct_4b2b38c167"
+BRIDGE_ID = "acct_test_00000000"
 TRANSPORT = "auto"
-CONFIRM_SIMULATION_ACCOUNT = "900010001595"
+CONFIRM_SIMULATION_ACCOUNT = "SIM_ACCOUNT_001"
 
 STOCK_CODE = "600000.SH"
 SIDE = "buy"                         # buy=买入，sell=卖出
@@ -592,10 +592,10 @@ def write_reports(payload):
 def validate_config():
     if str(CONFIRM_SIMULATION_ACCOUNT).strip() != str(ACCOUNT_ID).strip():
         raise ValueError("CONFIRM_SIMULATION_ACCOUNT 必须等于 ACCOUNT_ID，避免误下单")
-    if str(ACCOUNT_ID).strip() != "900010001595":
-        raise ValueError("本脚本仅用于模拟账号 900010001595")
+    if str(ACCOUNT_ID).strip() != "SIM_ACCOUNT_001":
+        raise ValueError("本脚本仅用于模拟账号 SIM_ACCOUNT_001")
     if str(ACCOUNT_TYPE).strip().upper() != "CREDIT":
-        raise ValueError("本机配置中 900010001595 是 CREDIT 信用账号")
+        raise ValueError("本机配置中 SIM_ACCOUNT_001 是 CREDIT 信用账号")
     if int(ORDER_COUNT) <= 0 or int(VOLUME) <= 0:
         raise ValueError("ORDER_COUNT 和 VOLUME 必须大于 0")
     if not RUN_MODES:

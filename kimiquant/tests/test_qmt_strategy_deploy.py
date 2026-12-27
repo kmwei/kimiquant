@@ -256,7 +256,7 @@ def test_historical_generated_name_is_disabled_for_the_same_account(deployment):
     section = document.getElementsByTagName("strategyTrade")[0]
     item = document.createElement("item")
     item.setAttribute("id", "10")
-    item.setAttribute("name", "KIMIQUANT_CTYPES_DEADBEEF_NORMAL")
+    item.setAttribute("name", "CFQ_CTYPES_DEADBEEF_NORMAL")
     item.setAttribute("account", ACCOUNT)
     item.setAttribute("accountType", "3")
     item.setAttribute("startupAutorun", "1")
@@ -265,7 +265,7 @@ def test_historical_generated_name_is_disabled_for_the_same_account(deployment):
 
     manager.configure(row, infos)
     manager.process_once()
-    assert models(root)["KIMIQUANT_CTYPES_DEADBEEF_NORMAL"].getAttribute("startupAutorun") == "0"
+    assert models(root)["CFQ_CTYPES_DEADBEEF_NORMAL"].getAttribute("startupAutorun") == "0"
     assert next(iter(manager.jobs.values()))["roles"][0]["name"] == "KIMIQUANT_%s" % ACCOUNT
 
 
