@@ -1,0 +1,4 @@
+interface:
+  display_name: "kimiquant QMT"
+  short_description: "Public docs for kimiquant QMT APIs and migration"
+  default_prompt: "Use $kimiquant-qmt to answer a kimiquant Python SDK, Web API, deployment, or xtquant migration question from the public docs."

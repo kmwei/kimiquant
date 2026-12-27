@@ -1,0 +1,5 @@
+pyinstaller>=6.0
+pystray>=0.19
+pillow>=10
+build>=1.0
+wheel>=0.45
