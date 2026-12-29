@@ -48,6 +48,18 @@
 - 版本更新日志：[docs/版本日志.md](docs/版本日志.md)
 - 完整部署、模式选择和接口说明见下方“文档”目录
 
+## 先确认运行环境 / Before you start
+
+KimiQuant runs a local bridge for the Windows QMT desktop client. Start with the bundled deployment guide and check the data connection before enabling any trading workflow.
+
+| 你遇到的情况 | 从哪里开始 |
+| --- | --- |
+| 只有一个已登录的大 QMT | 阅读[源码包部署说明](docs/QMT部署教程.md)，先核对通用模式的入口脚本 |
+| 旧策略依赖 miniQMT 的目录或接口 | 对照[迁移检查表](https://www.kimiquant.cn/problems/xtquant-strategy-to-big-qmt?utm_source=github&utm_medium=readme&utm_campaign=kimiquant)，列出需要替换的调用 |
+| 客户端能打开，历史行情却为空 | 用[数据管理图解](https://www.kimiquant.cn/notes/qmt-backtest-data-guide?utm_source=github&utm_medium=readme&utm_campaign=kimiquant)核对标的、周期和日期 |
+
+复现问题时，请提供 Windows、客户端与 Python 版本，注明使用的入口脚本。公开日志前移除账户、令牌及个人目录。
+
 ## 快速开始
 
 ### 环境要求
